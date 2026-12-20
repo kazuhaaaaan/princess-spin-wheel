@@ -3,218 +3,220 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LuckySpin Demo — Simulasi Roda Putar Virtual</title>
+  <meta name="theme-color" content="#fde8f2" />
+  <title>Peti Harta Princess — Demo Spin Diamond</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
 </head>
 <body>
-  <div class="disclaimer-bar">
-    <span class="badge-demo">DEMO / SIMULASI</span>
-    <span>Website dummy untuk hiburan &amp; edukasi UI/RNG. Semua saldo bersifat virtual (bukan uang asli).</span>
+  <div class="demo-banner">
+    <span class="demo-badge">DEMO / SIMULASI</span>
+    <span>Semua diamond bersifat virtual untuk hiburan &amp; edukasi — bukan uang asli.</span>
   </div>
 
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-icon" aria-hidden="true">◎</div>
-      <div>
-        <h1>LuckySpin <span class="accent">Demo</span></h1>
-        <p class="subtitle">Simulasi Roda Putar &amp; Probabilitas</p>
-      </div>
+  <div class="page-bg">
+    <div class="sparkles" aria-hidden="true">
+      <span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span>
+      <span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span>
     </div>
 
-    <div class="topbar-actions">
-      <div class="wallet-pill" title="Saldo koin virtual">
-        <span class="coin-dot" aria-hidden="true">◈</span>
-        <span class="wallet-label">Saldo Demo</span>
-        <strong id="balanceDisplay">10.000</strong>
-      </div>
-      <button id="topupBtn" class="btn btn-secondary btn-sm" type="button">+ Top Up</button>
-      <button id="soundBtn" class="btn btn-icon" type="button" aria-label="Toggle suara" title="Toggle suara">🔊</button>
-    </div>
-  </header>
-
-  <main class="container">
-    <!-- Left column: Controls -->
-    <section class="panel controls-panel" aria-label="Kontrol Taruhan">
-      <div class="panel-header">
-        <h2>Pengaturan Putaran</h2>
-        <span class="chip" id="rtpChip">RTP 95,00%</span>
-      </div>
-
-      <div class="field">
-        <label for="betInput">Nominal Koin Virtual</label>
-        <div class="input-group">
-          <span class="input-prefix">◈</span>
-          <input id="betInput" type="number" min="10" step="10" value="100" inputmode="numeric" />
-          <button id="halfBtn" class="btn-chip" type="button">½</button>
-          <button id="doubleBtn" class="btn-chip" type="button">2×</button>
-          <button id="maxBtn" class="btn-chip" type="button">MAX</button>
+    <header class="hero">
+      <div class="top-actions">
+        <button id="installBtn" class="install-btn" type="button" hidden>📲 Install Aplikasi</button>
+        <div class="balance-pill" title="Saldo diamond virtual (bukan uang asli)">
+          <span class="balance-icon" aria-hidden="true">💎</span>
+          <span class="balance-label">Diamond</span>
+          <strong id="diamondCount">1.000</strong>
         </div>
-        <div class="preset-row">
-          <button class="preset-btn" data-bet="50" type="button">50</button>
-          <button class="preset-btn" data-bet="100" type="button">100</button>
-          <button class="preset-btn" data-bet="250" type="button">250</button>
-          <button class="preset-btn" data-bet="500" type="button">500</button>
-          <button class="preset-btn" data-bet="1000" type="button">1.000</button>
+        <button id="topupBtn" class="pill-btn" type="button" title="Tambah diamond virtual gratis">+500 💎</button>
+        <button id="soundBtn" class="pill-btn icon-only" type="button" aria-label="Toggle suara" title="Toggle suara">🔊</button>
+      </div>
+      <p class="eyebrow">Peti Harta Kerajaan · Simulasi</p>
+      <h1>Peti Harta <span class="princess">Princess</span></h1>
+      <p class="subtitle">Putar 3 kotak ajaib pakai diamond virtual. Cocokkan 3 gambar sama untuk jackpot, atau 2 gambar sama untuk bonus kembali setengah!</p>
+    </header>
+
+    <main class="game">
+      <section class="machine-panel" aria-label="Mesin Spin 3 Kotak Princess">
+        <div class="machine-top">
+          <div class="machine-gem gem-left" aria-hidden="true">◆</div>
+          <div class="machine-title">✨ SPIN PETI AJAIB ✨</div>
+          <div class="machine-gem gem-right" aria-hidden="true">◆</div>
         </div>
-      </div>
 
-      <div class="field">
-        <label>Mode Risiko</label>
-        <div class="segmented" role="radiogroup" aria-label="Pilih mode risiko">
-          <button class="seg-btn" data-mode="low" type="button">Santai</button>
-          <button class="seg-btn active" data-mode="medium" type="button">Standar</button>
-          <button class="seg-btn" data-mode="high" type="button">Ekstrem</button>
+        <div class="machine-body">
+          <div class="reels" id="reels" aria-label="Tiga kotak ajaib">
+            <div class="reel" data-reel="0">
+              <div class="reel-window">
+                <div class="reel-symbol" id="symbol0">❔</div>
+              </div>
+              <div class="reel-base"><span class="reel-number">1</span></div>
+            </div>
+            <div class="reel" data-reel="1">
+              <div class="reel-window">
+                <div class="reel-symbol" id="symbol1">❔</div>
+              </div>
+              <div class="reel-base"><span class="reel-number">2</span></div>
+            </div>
+            <div class="reel" data-reel="2">
+              <div class="reel-window">
+                <div class="reel-symbol" id="symbol2">❔</div>
+              </div>
+              <div class="reel-base"><span class="reel-number">3</span></div>
+            </div>
+          </div>
+
+          <div class="match-status" id="matchStatus" role="status" aria-live="polite">
+            Siap diputar!
+          </div>
+
+          <!-- Bet / Diamond Controls -->
+          <div class="bet-box">
+            <div class="bet-header">
+              <label for="betInput">Taruhan Diamond Virtual</label>
+              <span class="rtp-badge" id="rtpBadge">RTP 95,20%</span>
+            </div>
+            <div class="bet-input-row">
+              <span class="bet-icon" aria-hidden="true">💎</span>
+              <input id="betInput" type="number" min="5" step="5" value="25" inputmode="numeric" />
+              <button id="halfBtn" class="chip-btn" type="button">½</button>
+              <button id="doubleBtn" class="chip-btn" type="button">2×</button>
+              <button id="maxBtn" class="chip-btn" type="button">MAX</button>
+            </div>
+            <div class="preset-row">
+              <button class="preset-btn" data-bet="10" type="button">10</button>
+              <button class="preset-btn active" data-bet="25" type="button">25</button>
+              <button class="preset-btn" data-bet="50" type="button">50</button>
+              <button class="preset-btn" data-bet="100" type="button">100</button>
+              <button class="preset-btn" data-bet="250" type="button">250</button>
+            </div>
+          </div>
+
+          <div class="spin-actions">
+            <button id="spinBtn" class="spin-btn" type="button">
+              <span class="btn-text">PUTAR PETI</span>
+            </button>
+            <div class="auto-bar">
+              <select id="autoCountSelect" aria-label="Jumlah putaran otomatis">
+                <option value="5">Auto 5×</option>
+                <option value="10" selected>Auto 10×</option>
+                <option value="25">Auto 25×</option>
+                <option value="50">Auto 50×</option>
+              </select>
+              <button id="autoBtn" class="auto-btn" type="button">Mulai Auto</button>
+            </div>
+          </div>
+
+          <p class="hint" id="hint">Tekan Spasi/Enter untuk memutar · 3 sama = jackpot, 2 sama = 0,5×</p>
         </div>
-        <p class="hint" id="modeHint">Peluang seimbang dengan hadiah hingga 4×.</p>
-      </div>
 
-      <button id="spinBtn" class="btn btn-primary btn-lg" type="button">
-        <span class="btn-text">PUTAR RODA</span>
-        <span class="btn-sub">Spasi / Enter</span>
-      </button>
-
-      <div class="auto-row">
-        <div class="field compact">
-          <label for="autoCountSelect">Auto Spin</label>
-          <select id="autoCountSelect">
-            <option value="5">5× putar</option>
-            <option value="10" selected>10× putar</option>
-            <option value="25">25× putar</option>
-            <option value="50">50× putar</option>
-          </select>
+        <div class="machine-bottom" aria-hidden="true">
+          <span>♦</span><span>♦</span><span>♦</span><span>♦</span><span>♦</span>
         </div>
-        <button id="autoBtn" class="btn btn-secondary" type="button">Mulai Auto</button>
-      </div>
+      </section>
 
-      <div class="divider"></div>
-
-      <div class="sim-box">
-        <div class="sim-header">
-          <span>Simulasi Cepat (Edukasi RNG)</span>
-          <span class="muted">Tanpa animasi</span>
+      <section class="side-panel">
+        <div class="result-card" id="resultCard">
+          <p class="result-label">Hasil Putaran</p>
+          <div class="result-prize" id="resultPrize">
+            <span class="result-emoji" id="resultEmoji">🎁</span>
+            <span class="result-name" id="resultName">???</span>
+          </div>
+          <p class="result-message" id="resultMessage">Tekan tombol putar untuk membuka peti kejutan!</p>
         </div>
-        <div class="sim-actions">
-          <button id="sim100Btn" class="btn btn-ghost btn-sm" type="button">Uji 100× Spin</button>
-          <button id="sim1000Btn" class="btn btn-ghost btn-sm" type="button">Uji 1.000× Spin</button>
-        </div>
-      </div>
 
-      <div class="divider"></div>
+        <div class="info-card">
+          <div class="tabs" role="tablist">
+            <button class="tab-btn active" data-tab="history" role="tab" aria-selected="true" type="button">Koleksi</button>
+            <button class="tab-btn" data-tab="paytable" role="tab" aria-selected="false" type="button">Hadiah</button>
+            <button class="tab-btn" data-tab="stats" role="tab" aria-selected="false" type="button">Statistik</button>
+          </div>
 
-      <div class="footer-controls">
-        <button id="resetBtn" class="btn btn-danger-ghost btn-sm" type="button">Reset Data Demo</button>
-      </div>
-    </section>
+          <div class="tab-pane active" id="tab-history" role="tabpanel">
+            <div class="history-header">
+              <h2>Riwayat &amp; Koleksi</h2>
+              <button id="clearHistory" class="clear-btn" type="button" title="Hapus riwayat">Bersihkan</button>
+            </div>
+            <ul id="historyList" class="history-list">
+              <li class="history-empty">Belum ada putaran. Putar petinya!</li>
+            </ul>
+          </div>
 
-    <!-- Center column: Wheel -->
-    <section class="panel wheel-panel" aria-label="Roda Putar">
-      <div class="result-banner" id="resultBanner" role="status" aria-live="polite">
-        <span class="result-label">Siap Diputar</span>
-        <strong class="result-value">Pilih nominal koin &amp; tekan Putar</strong>
-      </div>
+          <div class="tab-pane" id="tab-paytable" role="tabpanel">
+            <table class="pay-table">
+              <thead>
+                <tr>
+                  <th>Simbol</th>
+                  <th>Pengali</th>
+                  <th>Peluang</th>
+                  <th>Hadiah (<span id="payBetRef">25</span>)</th>
+                </tr>
+              </thead>
+              <tbody id="payTableBody"></tbody>
+            </table>
+            <p class="rules-note">
+              ✨ <strong>2 gambar sama</strong> muncul di 20,00% putaran dan mengembalikan <strong>0,5×</strong> diamond.
+              Total RTP teoritis <strong>95,20%</strong> (dipilih acak via <code>crypto.getRandomValues</code>).
+            </p>
+          </div>
 
-      <div class="wheel-stage">
-        <div class="wheel-pointer" aria-hidden="true"></div>
-        <canvas id="wheelCanvas" width="460" height="460"></canvas>
-        <button id="hubSpinBtn" class="wheel-hub" type="button" aria-label="Putar roda">
-          <span>SPIN</span>
-        </button>
-        <canvas id="confettiCanvas" width="520" height="520" aria-hidden="true"></canvas>
-      </div>
+          <div class="tab-pane" id="tab-stats" role="tabpanel">
+            <div class="stats-grid">
+              <div class="stat-box">
+                <span>Total Spin</span>
+                <strong id="statSpins">0</strong>
+              </div>
+              <div class="stat-box">
+                <span>Jackpot 3 Sama</span>
+                <strong id="statJackpots">0</strong>
+              </div>
+              <div class="stat-box">
+                <span>Total Taruhan</span>
+                <strong id="statWagered">0 💎</strong>
+              </div>
+              <div class="stat-box">
+                <span>Total Hadiah</span>
+                <strong id="statPayout">0 💎</strong>
+              </div>
+              <div class="stat-box">
+                <span>Profit Bersih</span>
+                <strong id="statProfit">0 💎</strong>
+              </div>
+              <div class="stat-box">
+                <span>RTP Aktual</span>
+                <strong id="statActualRtp">-</strong>
+              </div>
+              <div class="stat-box">
+                <span>Menang Terbesar</span>
+                <strong id="statBestWin">0 💎</strong>
+              </div>
+              <div class="stat-box">
+                <span>Diamond Tertinggi</span>
+                <strong id="statPeak">1.000 💎</strong>
+              </div>
+            </div>
 
-      <div class="multiplier-strip" id="multiplierStrip" aria-label="Daftar pengali aktif"></div>
-    </section>
-
-    <!-- Right column: Stats & History -->
-    <section class="panel info-panel" aria-label="Statistik dan Riwayat">
-      <div class="tabs" role="tablist">
-        <button class="tab-btn active" data-tab="history" role="tab" aria-selected="true" type="button">Riwayat</button>
-        <button class="tab-btn" data-tab="stats" role="tab" aria-selected="false" type="button">Statistik</button>
-        <button class="tab-btn" data-tab="odds" role="tab" aria-selected="false" type="button">Peluang</button>
-      </div>
-
-      <div class="tab-pane active" id="tab-history" role="tabpanel">
-        <div class="mini-stats">
-          <div class="mini-stat">
-            <span>Total Spin</span>
-            <strong id="miniSpins">0</strong>
-          </div>
-          <div class="mini-stat">
-            <span>Profit Bersih</span>
-            <strong id="miniProfit">0</strong>
-          </div>
-        </div>
-        <ul class="history-list" id="historyList">
-          <li class="empty-state">Belum ada riwayat putaran.</li>
-        </ul>
-      </div>
-
-      <div class="tab-pane" id="tab-stats" role="tabpanel">
-        <div class="stats-grid">
-          <div class="stat-card">
-            <span>Total Putaran</span>
-            <strong id="statSpins">0</strong>
-          </div>
-          <div class="stat-card">
-            <span>Win Rate (&gt;1×)</span>
-            <strong id="statWinRate">0%</strong>
-          </div>
-          <div class="stat-card">
-            <span>Total Taruhan</span>
-            <strong id="statWagered">0</strong>
-          </div>
-          <div class="stat-card">
-            <span>Total Hadiah</span>
-            <strong id="statPayout">0</strong>
-          </div>
-          <div class="stat-card">
-            <span>RTP Aktual</span>
-            <strong id="statActualRtp">-</strong>
-          </div>
-          <div class="stat-card">
-            <span>House Edge</span>
-            <strong id="statHouseEdge">5,00%</strong>
-          </div>
-          <div class="stat-card">
-            <span>Menang Terbesar</span>
-            <strong id="statBestWin">0</strong>
-          </div>
-          <div class="stat-card">
-            <span>Saldo Tertinggi</span>
-            <strong id="statPeakBalance">10.000</strong>
+            <div class="sim-row">
+              <button id="sim100Btn" class="sim-btn" type="button">Uji 100× Spin</button>
+              <button id="sim1000Btn" class="sim-btn" type="button">Uji 1.000× Spin</button>
+            </div>
+            <button id="resetBtn" class="reset-btn" type="button">Reset Saldo &amp; Data Demo</button>
           </div>
         </div>
-        <p class="note-box">
-          <strong>Catatan Edukasi:</strong> Setiap irisan memiliki peluang sama persis (1/12 = 8,33%).
-          Karena rata-rata pengali &lt; 1, dalam jangka panjang RTP aktual akan mendekati RTP teoritis di bawah 100%.
-        </p>
-      </div>
+      </section>
+    </main>
 
-      <div class="tab-pane" id="tab-odds" role="tabpanel">
-        <table class="odds-table">
-          <thead>
-            <tr>
-              <th>Pengali</th>
-              <th>Irisan</th>
-              <th>Peluang</th>
-              <th>Hadiah (<span id="oddsBetRef">100</span>)</th>
-            </tr>
-          </thead>
-          <tbody id="oddsTableBody"></tbody>
-        </table>
-        <p class="note-box" id="oddsSummary">
-          Total 12 irisan. Dipilih acak menggunakan <code>crypto.getRandomValues</code>.
-        </p>
-      </div>
-    </section>
-  </main>
+    <footer class="footer">
+      <p>Dibuat dengan ✨ sebagai simulasi frontend lokal. Tanpa deposit, tanpa penarikan, tanpa uang asli — hanya diamond virtual!</p>
+    </footer>
+  </div>
 
-  <div class="toast" id="toast" role="alert" aria-live="assertive"></div>
-
-  <footer class="footer">
-    <p>LuckySpin Demo adalah proyek simulasi frontend lokal. Tidak ada uang asli, deposit, penarikan, maupun server judi.</p>
-  </footer>
-
-  <script src="app.js"></script>
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="alert" aria-live="assertive"></div>
+  <script src="script.js"></script>
 </body>
 </html>
