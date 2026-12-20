@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#ffd6ea"/>
+      <stop offset="100%" stop-color="#e9d9ff"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#fff3a6"/>
+      <stop offset="100%" stop-color="#f5b700"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <g transform="translate(256 250)">
+    <rect x="-170" y="-110" width="340" height="230" rx="36" fill="#fff" stroke="#e84a93" stroke-width="16"/>
+    <rect x="-146" y="-86" width="96" height="182" rx="18" fill="#ffeaf4" stroke="#f0b9d5" stroke-width="6"/>
+    <rect x="-34" y="-86" width="96" height="182" rx="18" fill="#fff3c4" stroke="#f2d47a" stroke-width="6"/>
+    <rect x="78" y="-86" width="96" height="182" rx="18" fill="#f0e6ff" stroke="#c9a7ff" stroke-width="6"/>
+    <text x="-98" y="42" font-size="88" text-anchor="middle">💎</text>
+    <text x="14" y="42" font-size="88" text-anchor="middle">💎</text>
+    <text x="126" y="42" font-size="88" text-anchor="middle">💎</text>
+  </g>
+  <path d="M256 78 l36 18 -8 -40 32 22 -34 -4 18 -34 -44 24 -44 -24 18 34 -34 4 32 -22 -8 40z" fill="url(#gold)" stroke="#b88700" stroke-width="6"/>
+  <rect x="176" y="396" width="160" height="56" rx="28" fill="url(#gold)" stroke="#b88700" stroke-width="6"/>
+  <text x="256" y="434" font-size="30" font-family="sans-serif" font-weight="bold" fill="#8a2f62" text-anchor="middle">SPIN</text>
+</svg>

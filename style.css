@@ -82,6 +82,31 @@ body {
   margin-bottom: 22px;
 }
 
+.top-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.install-btn {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #8a2f62;
+  background: #fff;
+  border: 2px solid #f0b9d5;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(180, 80, 140, 0.12);
+  transition: transform 0.15s, background 0.15s;
+}
+.install-btn:hover { background: #ffeaf2; transform: translateY(-1px); }
+.install-btn[hidden] { display: none; }
+
 .balance-pill {
   display: inline-flex;
   align-items: center;
@@ -629,4 +654,101 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Print styles - biar bisa di-print lewat Ctrl+P */
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+
+  html, body {
+    background: #fff !important;
+    color: #000 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .page-bg {
+    padding: 0;
+    background: #fff !important;
+    min-height: auto;
+  }
+
+  .sparkles, .confetti, .spin-btn, .clear-btn, .install-btn,
+  .hint, .machine-bottom, .machine-gem {
+    display: none !important;
+  }
+
+  .hero { margin-bottom: 10mm; }
+  .hero h1 { font-size: 24pt; color: #000 !important; text-shadow: none; }
+  .hero h1 .princess { color: #000 !important; }
+  .eyebrow, .subtitle, .balance-pill { color: #333 !important; }
+  .balance-pill {
+    background: #fff !important;
+    border-color: #999 !important;
+    box-shadow: none !important;
+  }
+  .balance-pill strong { color: #000 !important; }
+
+  .game {
+    display: block !important;
+    max-width: 100% !important;
+  }
+
+  .machine-panel, .machine-body, .reel, .result-card, .rules-card, .history-card {
+    box-shadow: none !important;
+    background: #fff !important;
+    border-color: #bbb !important;
+    break-inside: avoid;
+  }
+  .machine-panel { padding: 0; margin-bottom: 8mm; }
+  .machine-body { padding: 4mm; }
+  .machine-top {
+    background: #f2f2f2 !important;
+    border-bottom: 1px solid #bbb;
+  }
+  .machine-title { color: #000 !important; }
+
+  .reels { gap: 4mm; margin-bottom: 4mm; }
+  .reel-window {
+    height: 32mm;
+    background: #fff !important;
+    border: 1px solid #999 !important;
+  }
+  .reel-window::before, .reel-window::after { display: none; }
+  .reel-symbol {
+    font-size: 30pt;
+    filter: none;
+    animation: none !important;
+  }
+  .reel { border: 1px solid #999 !important; box-shadow: none !important; }
+  .reel.win .reel-window {
+    border-color: #000 !important;
+    box-shadow: none !important;
+    animation: none !important;
+  }
+  .reel-base { margin-top: 2mm; }
+
+  .match-status {
+    border: 1px solid #999 !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .side-panel { display: block; }
+  .result-card, .rules-card, .history-card { margin-bottom: 6mm; padding: 5mm; }
+  .result-label, .result-name, .rules-card h2, .history-header h2 { color: #000 !important; }
+  .result-name { font-size: 18pt; }
+  .result-emoji { animation: none !important; filter: none; }
+  .result-message, .rules-card li, .rules-note, .history-item { color: #333 !important; }
+
+  .history-header { border-bottom: 1px solid #bbb; }
+  .history-list { max-height: none; overflow: visible; }
+  .history-item {
+    background: #fff !important;
+    border: 1px solid #ccc !important;
+    animation: none !important;
+  }
+  .history-empty { color: #666 !important; }
+
+  .footer { margin-top: 8mm; color: #555 !important; }
 }

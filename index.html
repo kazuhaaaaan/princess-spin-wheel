@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fde8f2" />
   <title>Peti Harta Princess — Spin 3 Kotak</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
 </head>
 <body>
   <div class="page-bg">
@@ -17,10 +19,13 @@
     </div>
 
     <header class="hero">
-      <div class="balance-pill" title="Hanya dekorasi, bukan alat pembayaran">
-        <span class="balance-icon">💎</span>
-        <span class="balance-label">Diamond</span>
-        <strong id="diamondCount">0</strong>
+      <div class="top-actions">
+        <button id="installBtn" class="install-btn" hidden>📲 Install Aplikasi</button>
+        <div class="balance-pill" title="Hanya dekorasi, bukan alat pembayaran">
+          <span class="balance-icon">💎</span>
+          <span class="balance-label">Diamond</span>
+          <strong id="diamondCount">0</strong>
+        </div>
       </div>
       <p class="eyebrow">Peti Harta Kerajaan</p>
       <h1>Peti Harta <span class="princess">Princess</span></h1>
