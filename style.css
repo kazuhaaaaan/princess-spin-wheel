@@ -215,6 +215,7 @@ body {
 
 /* Slot machine */
 .machine-panel {
+  min-width: 0;
   border-radius: 28px;
   padding: 8px;
   background: linear-gradient(145deg, #f9d66a 0%, #f0a8c8 40%, #d4a5f5 70%, #f9d66a 100%);
@@ -460,9 +461,18 @@ body {
   font-variant-numeric: tabular-nums;
   outline: none;
   padding: 4px 2px;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.bet-input-row input::-webkit-outer-spin-button,
+.bet-input-row input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
 
 .chip-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
   font-family: inherit;
   font-size: 12px;
   font-weight: 700;
@@ -578,6 +588,7 @@ body {
 
 /* Side Panel */
 .side-panel {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -585,6 +596,7 @@ body {
 
 .result-card,
 .info-card {
+  min-width: 0;
   background: var(--card);
   border-radius: var(--radius);
   padding: 20px;
@@ -637,6 +649,7 @@ body {
 .result-name {
   font-family: 'Pacifico', cursive;
   font-size: 24px;
+  line-height: 1.35;
   color: #8a2f62;
 }
 .result-message {
@@ -739,11 +752,11 @@ body {
   from { opacity: 0; transform: translateY(-6px); }
   to { opacity: 1; transform: translateY(0); }
 }
-.h-emoji { font-size: 20px; line-height: 1; min-width: 30px; text-align: center; }
+.h-emoji { font-size: 20px; line-height: 1; min-width: 30px; flex-shrink: 0; text-align: center; }
 .h-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.h-name { font-weight: 700; color: #7c385e; font-size: 13px; }
-.h-sub { font-size: 11px; color: #a88298; }
-.h-delta { font-weight: 700; font-size: 12.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.h-name { font-weight: 700; color: #7c385e; font-size: 13px; overflow-wrap: anywhere; }
+.h-sub { font-size: 11px; color: #a88298; overflow-wrap: anywhere; }
+.h-delta { font-weight: 700; font-size: 12.5px; white-space: nowrap; flex-shrink: 0; font-variant-numeric: tabular-nums; }
 .pos { color: var(--green); }
 .neg { color: var(--red); }
 
@@ -756,6 +769,11 @@ body {
 }
 
 /* Paytable */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
 .pay-table {
   width: 100%;
   border-collapse: collapse;
@@ -764,9 +782,10 @@ body {
 }
 .pay-table th,
 .pay-table td {
-  padding: 7px 5px;
+  padding: 7px 6px;
   text-align: left;
   border-bottom: 1.5px solid #f7dfec;
+  white-space: nowrap;
 }
 .pay-table th {
   font-size: 11px;

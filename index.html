@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=3" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
 </head>
@@ -147,17 +147,19 @@
           </div>
 
           <div class="tab-pane" id="tab-paytable" role="tabpanel">
-            <table class="pay-table">
-              <thead>
-                <tr>
-                  <th>Simbol</th>
-                  <th>Pengali</th>
-                  <th>Peluang</th>
-                  <th>Hadiah (<span id="payBetRef">25</span>)</th>
-                </tr>
-              </thead>
-              <tbody id="payTableBody"></tbody>
-            </table>
+            <div class="table-wrap">
+              <table class="pay-table">
+                <thead>
+                  <tr>
+                    <th>Simbol</th>
+                    <th>Pengali</th>
+                    <th>Peluang</th>
+                    <th>Hadiah (<span id="payBetRef">25</span>)</th>
+                  </tr>
+                </thead>
+                <tbody id="payTableBody"></tbody>
+              </table>
+            </div>
             <p class="rules-note">
               ✨ <strong>2 gambar sama</strong> muncul di 20,00% putaran dan mengembalikan <strong>0,5×</strong> diamond.
               Total RTP teoritis <strong>95,20%</strong> (dipilih acak via <code>crypto.getRandomValues</code>).
@@ -217,6 +219,6 @@
 
   <div id="confetti" class="confetti" aria-hidden="true"></div>
   <div id="toast" class="toast" role="alert" aria-live="assertive"></div>
-  <script src="script.js"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

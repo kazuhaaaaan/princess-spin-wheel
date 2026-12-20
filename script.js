@@ -363,14 +363,12 @@
 
     state.history.unshift({
       type: outcome.type,
-      emoji: outcome.type === 'lose'
-        ? outcome.symbols.map((s) => s.icon).join('')
-        : outcome.prize.icon,
+      emoji: outcome.type === 'lose' ? '💔' : outcome.prize.icon,
       label: outcome.type === 'jackpot'
         ? `${outcome.prize.label} (${outcome.mult}×)`
         : outcome.type === 'pair'
           ? `2× ${outcome.prize.label} (0,5×)`
-          : 'Belum beruntung',
+          : `Zonk · ${outcome.symbols.map((s) => s.icon).join(' ')}`,
       bet,
       payout,
       delta,
