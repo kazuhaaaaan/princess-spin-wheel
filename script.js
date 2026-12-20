@@ -1,206 +1,51 @@
 /**
- * Princess Prize Wheel
- * A fun, no-money prize wheel. Spin to win a random imaginary prize.
+ * Princess Prize Boxes
+ * 3 spinning boxes; prize is granted only when all three symbols match.
+ * Diamond counter is decorative only - not currency, not a bet.
  */
 (() => {
   'use strict';
 
-  // --- Prize configuration ---
-  const PRIZES = [
-    { label: 'Mahkota Kristal',  emoji: '👑', color: '#F9D976', message: 'Sang putri memberimu mahkota kristal yang berkilau!' },
-    { label: 'Permen Ajaib',     emoji: '🍬', color: '#FFB3D9', message: 'Permen ajaib yang manisnya tak pernah habis!' },
-    { label: 'Bintang Keberanian', emoji: '⭐', color: '#B8E6FF', message: 'Bintang keberanian bersinar terang untukmu!' },
-    { label: 'Kelinci Lucu',     emoji: '🐰', color: '#D7C4FF', message: 'Seekor kelinci lucu ingin jadi teman bermainmu!' },
-    { label: 'Bunga Pelangi',    emoji: '🌸', color: '#FFD1A9', message: 'Bunga pelangi yang harum dari taman kerajaan!' },
-    { label: 'Tongkat Sihir',    emoji: '🪄', color: '#C9F2C7', message: 'Tongkat sihir kecil untuk mewujudkan mimpi baik!' },
-    { label: 'Kucing Putri',     emoji: '🐱', color: '#FFC9C9', message: 'Kucing putri yang menggemaskan ikut bersamamu!' },
-    { label: 'Permata Hati',     emoji: '💎', color: '#AEEBF2', message: 'Permata hati yang bersinar dengan kebaikan!' }
+  // --- Symbols & prizes (all imaginary, no money value) ---
+  const SYMBOLS = [
+    { icon: '💎', label: 'Intan Bersinar',   message: 'Intan ajaib dari gua kerajaan menjadi koleksimu!',   diamonds: 5 },
+    { icon: '👑', label: 'Mahkota Putri',    message: 'Sang putri memberimu mahkota yang berkilau!',          diamonds: 4 },
+    { icon: '🌹', label: 'Mawar Abadi',      message: 'Mawar yang tak pernah layu dari taman istana!',       diamonds: 3 },
+    { icon: '🪄', label: 'Tongkat Sihir',    message: 'Tongkat sihir kecil untuk mewujudkan mimpi baik!',    diamonds: 3 },
+    { icon: '🦄', label: 'Unicorn Ajaib',    message: 'Unicorn pelangi ingin jadi teman bermainmu!',        diamonds: 5 },
+    { icon: '🧁', label: 'Cupcake Manis',    message: 'Cupcake manis dari dapur istana, enaknya bikin lupa!', diamonds: 2 },
+    { icon: '⭐', label: 'Bintang Harapan',  message: 'Bintang harapan bersinar terang untukmu!',           diamonds: 2 },
+    { icon: '💍', label: 'Cincin Permata',   message: 'Cincin permata cantik hadiah dari sang putri!',      diamonds: 4 }
   ];
 
   // --- DOM ---
-  const canvas = document.getElementById('wheel');
-  const ctx = canvas.getContext('2d');
+  const symbolEls = [
+    document.getElementById('symbol0'),
+    document.getElementById('symbol1'),
+    document.getElementById('symbol2')
+  ];
+  const reelEls = Array.from(document.querySelectorAll('.reel'));
   const spinBtn = document.getElementById('spinBtn');
-  const resultPrize = document.getElementById('resultPrize');
+  const matchStatus = document.getElementById('matchStatus');
+  const hint = document.getElementById('hint');
+  const diamondCountEl = document.getElementById('diamondCount');
+  const resultCard = document.getElementById('resultCard');
+  const resultEmoji = document.getElementById('resultEmoji');
+  const resultName = document.getElementById('resultName');
   const resultMessage = document.getElementById('resultMessage');
   const historyList = document.getElementById('historyList');
   const clearHistoryBtn = document.getElementById('clearHistory');
-  const hint = document.getElementById('hint');
   const confettiContainer = document.getElementById('confetti');
 
   // --- State ---
-  const size = canvas.width;
-  const cx = size / 2;
-  const cy = size / 2;
-  const radius = size / 2 - 8;
-  const sliceAngle = (Math.PI * 2) / PRIZES.length;
-
-  let currentRotation = 0; // radians, cumulative
   let isSpinning = false;
+  let diamonds = 0;
   let history = [];
+  let reelTimers = [];
 
-  // --- Drawing ---
-  function drawWheel(rotation) {
-    ctx.clearRect(0, 0, size, size);
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(rotation);
-
-    for (let i = 0; i < PRIZES.length; i++) {
-      const start = i * sliceAngle - Math.PI / 2; // start at top
-      const end = start + sliceAngle;
-      const prize = PRIZES[i];
-
-      // Slice
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.arc(0, 0, radius, start, end);
-      ctx.closePath();
-      ctx.fillStyle = prize.color;
-      ctx.fill();
-
-      // Slice border
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 4;
-      ctx.stroke();
-
-      // Inner subtle highlight
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.arc(0, 0, radius - 6, start + 0.01, end - 0.01);
-      ctx.closePath();
-      ctx.strokeStyle = 'rgba(255,255,255,0.35)';
-      ctx.lineWidth = 3;
-      ctx.stroke();
-      ctx.restore();
-
-      // Text + emoji
-      ctx.save();
-      ctx.rotate(start + sliceAngle / 2);
-      ctx.textAlign = 'right';
-      ctx.fillStyle = '#6a3058';
-      ctx.font = 'bold 20px Fredoka, sans-serif';
-
-      // Emoji near outer edge
-      ctx.font = '30px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
-      ctx.fillText(prize.emoji, radius - 28, 10);
-
-      // Label
-      ctx.font = '600 17px Fredoka, sans-serif';
-      ctx.fillStyle = '#6a3058';
-      const label = prize.label;
-      // shrink if too long
-      let fontSize = 17;
-      ctx.font = `600 ${fontSize}px Fredoka, sans-serif`;
-      while (ctx.measureText(label).width > radius - 120 && fontSize > 12) {
-        fontSize -= 1;
-        ctx.font = `600 ${fontSize}px Fredoka, sans-serif`;
-      }
-      ctx.fillText(label, radius - 68, 6);
-      ctx.restore();
-    }
-
-    // Outer ring inside canvas
-    ctx.beginPath();
-    ctx.arc(0, 0, radius - 2, 0, Math.PI * 2);
-    ctx.strokeStyle = 'rgba(255,255,255,0.7)';
-    ctx.lineWidth = 4;
-    ctx.stroke();
-
-    ctx.restore();
-  }
-
-  // --- Spin logic ---
-  function easeOutCubic(t) {
-    return 1 - Math.pow(1 - t, 3);
-  }
-
-  function getWinnerIndex(finalRotation) {
-    // Pointer is at the top (angle = -PI/2 in canvas space, which corresponds to 0 offset in our drawing).
-    // A slice i covers [i*sliceAngle - PI/2, (i+1)*sliceAngle - PI/2] in the wheel's local frame.
-    // After rotating the wheel by R, a point at local angle 'a' is at 'a + R' on screen.
-    // We want which slice is under the pointer (screen angle -PI/2).
-    // local angle = -PI/2 - R  => equivalent slice index:
-    const twoPi = Math.PI * 2;
-    let normalized = ((-Math.PI / 2 - finalRotation) % twoPi + twoPi) % twoPi;
-    // convert to index relative to our slice start (-PI/2 offset)
-    let index = Math.floor(((normalized + Math.PI / 2) % twoPi) / sliceAngle);
-    // because of floating point, clamp
-    index = ((index % PRIZES.length) + PRIZES.length) % PRIZES.length;
-    return index;
-  }
-
-  function spin() {
-    if (isSpinning) return;
-    isSpinning = true;
-    spinBtn.disabled = true;
-    hint.textContent = 'Roda sedang berputar...';
-    resultMessage.textContent = 'Semoga beruntung, putri! ✨';
-
-    // Pick a random winner and compute a target rotation that lands on it.
-    const winnerIndex = Math.floor(Math.random() * PRIZES.length);
-    // We want the middle of winnerIndex slice to land under the pointer.
-    // Middle of slice i in local coords (relative to -PI/2 start) is: -PI/2 + i*sliceAngle + sliceAngle/2
-    // We need (midLocal + finalRotation) ≡ -PI/2 (mod 2PI)
-    // => finalRotation ≡ -(i*sliceAngle + sliceAngle/2) (mod 2PI)
-    const twoPi = Math.PI * 2;
-    const targetBase = - (winnerIndex * sliceAngle + sliceAngle / 2);
-    // Add a small random offset within the slice so it doesn't always land dead center
-    const jitter = (Math.random() - 0.5) * (sliceAngle * 0.5);
-    // Compute delta from current rotation to target, plus several full spins
-    const fullSpins = 5 + Math.floor(Math.random() * 3); // 5-7 full turns
-    const currentNorm = ((currentRotation % twoPi) + twoPi) % twoPi;
-    let targetNorm = ((targetBase + jitter) % twoPi + twoPi) % twoPi;
-    let delta = targetNorm - currentNorm;
-    if (delta < 0) delta += twoPi;
-    const totalDelta = delta + fullSpins * twoPi;
-
-    const startRotation = currentRotation;
-    const endRotation = currentRotation + totalDelta;
-    const duration = 4200 + Math.random() * 800; // ms
-    const startTime = performance.now();
-
-    function animate(now) {
-      const elapsed = now - startTime;
-      const t = Math.min(elapsed / duration, 1);
-      const eased = easeOutCubic(t);
-      currentRotation = startRotation + totalDelta * eased;
-      drawWheel(currentRotation);
-
-      if (t < 1) {
-        requestAnimationFrame(animate);
-      } else {
-        currentRotation = endRotation;
-        drawWheel(currentRotation);
-        onSpinEnd(winnerIndex);
-      }
-    }
-
-    requestAnimationFrame(animate);
-  }
-
-  function onSpinEnd(winnerIndex) {
-    // Verify with geometry (in case of floating point drift)
-    const computed = getWinnerIndex(currentRotation);
-    const prize = PRIZES[computed];
-
-    isSpinning = false;
-    spinBtn.disabled = false;
-    hint.textContent = 'Putar lagi untuk hadiah lainnya!';
-
-    showResult(prize);
-    addToHistory(prize);
-    launchConfetti();
-  }
-
-  // --- Result display ---
-  function showResult(prize) {
-    resultPrize.innerHTML = `
-      <span class="result-emoji pop">${prize.emoji}</span>
-      <span class="result-name">${escapeHtml(prize.label)}</span>
-    `;
-    resultMessage.textContent = prize.message;
+  // --- Helpers ---
+  function randomSymbol() {
+    return SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
   }
 
   function escapeHtml(str) {
@@ -209,37 +54,164 @@
     }[c]));
   }
 
-  // --- History ---
+  function setReel(index, symbol, state) {
+    const el = symbolEls[index];
+    el.textContent = symbol.icon;
+    el.classList.remove('spinning', 'landed');
+    if (state === 'spinning') el.classList.add('spinning');
+    if (state === 'landed') {
+      void el.offsetWidth;
+      el.classList.add('landed');
+    }
+  }
+
+  function clearWinHighlights() {
+    reelEls.forEach((r) => r.classList.remove('win'));
+  }
+
+  // --- Spin logic ---
+  function spin() {
+    if (isSpinning) return;
+    isSpinning = true;
+    spinBtn.disabled = true;
+    clearHistoryBtn.disabled = true;
+    clearWinHighlights();
+
+    hint.textContent = 'Kotak sedang berputar...';
+    matchStatus.className = 'match-status';
+    matchStatus.textContent = 'Memutar 3 kotak ajaib...';
+    resultCard.className = 'result-card';
+
+    // Decide outcome: ~30% chance all three match so wins feel special but reachable.
+    const shouldWin = Math.random() < 0.30;
+    const winningSymbol = shouldWin ? randomSymbol() : null;
+
+    // Each reel stops at a different time for a natural feel.
+    const stopDelays = [1300, 1800, 2350];
+    const finalSymbols = [null, null, null];
+
+    reelEls.forEach((reel, i) => {
+      setReel(i, randomSymbol(), 'spinning');
+
+      const flicker = setInterval(() => {
+        if (!isSpinning) return;
+        setReel(i, randomSymbol(), 'spinning');
+      }, 90 + i * 15);
+      reelTimers.push(flicker);
+
+      const stopTimer = setTimeout(() => {
+        clearInterval(flicker);
+        const chosen = shouldWin
+          ? winningSymbol
+          : pickNonMatchingSymbol(finalSymbols, i);
+        finalSymbols[i] = chosen;
+        setReel(i, chosen, 'landed');
+      }, stopDelays[i]);
+      reelTimers.push(stopTimer);
+    });
+
+    // Evaluate after all reels stop.
+    const evalTimer = setTimeout(() => {
+      reelTimers = [];
+      const allMatch = finalSymbols[0] &&
+        finalSymbols[0].icon === finalSymbols[1].icon &&
+        finalSymbols[1].icon === finalSymbols[2].icon;
+
+      if (allMatch) {
+        onWin(finalSymbols[0]);
+      } else {
+        onLose(finalSymbols);
+      }
+
+      isSpinning = false;
+      spinBtn.disabled = false;
+      clearHistoryBtn.disabled = false;
+    }, stopDelays[2] + 450);
+    reelTimers.push(evalTimer);
+  }
+
+  function pickNonMatchingSymbol(finalSymbols, currentIndex) {
+    // For a losing spin, avoid all three being equal.
+    let candidate = randomSymbol();
+    let guard = 0;
+    while (guard < 20) {
+      const otherIndices = [0, 1, 2].filter((i) => i !== currentIndex && finalSymbols[i]);
+      const wouldMatchAll = otherIndices.length === 2 &&
+        finalSymbols[otherIndices[0]].icon === finalSymbols[otherIndices[1]].icon &&
+        candidate.icon === finalSymbols[otherIndices[0]].icon;
+      if (!wouldMatchAll) break;
+      candidate = randomSymbol();
+      guard++;
+    }
+    return candidate;
+  }
+
+  function onWin(prize) {
+    reelEls.forEach((r) => r.classList.add('win'));
+    matchStatus.className = 'match-status win';
+    matchStatus.textContent = `🎉 KETIGANYA SAMA: ${prize.icon} ${prize.label}!`;
+    hint.textContent = 'Selamat! Hadiah ditambahkan ke koleksi.';
+
+    resultCard.className = 'result-card win';
+    showResult(prize);
+    addDiamonds(prize.diamonds);
+    addToHistory(prize);
+    launchConfetti();
+  }
+
+  function onLose(finalSymbols) {
+    matchStatus.className = 'match-status lose';
+    matchStatus.textContent = 'Belum beruntung — belum ada 3 gambar yang sama. Coba lagi!';
+    hint.textContent = 'Ingat: menang kalau ketiga kotak menampilkan gambar yang sama.';
+
+    resultCard.className = 'result-card lose';
+    resultEmoji.textContent = '💔';
+    resultEmoji.classList.remove('pop');
+    resultName.textContent = 'Belum dapat';
+    resultMessage.textContent = `Kotaknya keluar ${finalSymbols.map((s) => s.icon).join(' ')}. Putar lagi untuk kesempatan berikutnya!`;
+  }
+
+  // --- Result / diamonds / history ---
+  function showResult(prize) {
+    resultEmoji.textContent = prize.icon;
+    resultEmoji.classList.remove('pop');
+    void resultEmoji.offsetWidth;
+    resultEmoji.classList.add('pop');
+    resultName.textContent = prize.label;
+    resultMessage.textContent = `${prize.message} (+${prize.diamonds} diamond dekorasi)`;
+  }
+
+  function addDiamonds(amount) {
+    diamonds += amount;
+    diamondCountEl.textContent = String(diamonds);
+  }
+
   function addToHistory(prize) {
-    const entry = {
+    history.unshift({
       label: prize.label,
-      emoji: prize.emoji,
+      emoji: prize.icon,
+      diamonds: prize.diamonds,
       time: new Date()
-    };
-    history.unshift(entry);
+    });
     if (history.length > 20) history.pop();
     renderHistory();
   }
 
   function renderHistory() {
     if (history.length === 0) {
-      historyList.innerHTML = '<li class="history-empty">Belum ada hadiah. Putar rodanya!</li>';
+      historyList.innerHTML = '<li class="history-empty">Belum ada hadiah. Putar petinya!</li>';
       return;
     }
     historyList.innerHTML = history.map((item) => {
-      const time = formatTime(item.time);
+      const time = item.time.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
       return `
         <li class="history-item">
           <span class="h-emoji">${item.emoji}</span>
           <span class="h-name">${escapeHtml(item.label)}</span>
-          <span class="h-time">${time}</span>
+          <span class="h-time">+${item.diamonds} 💎 · ${time}</span>
         </li>
       `;
     }).join('');
-  }
-
-  function formatTime(date) {
-    return date.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
   }
 
   function clearHistory() {
@@ -251,14 +223,11 @@
   // --- Confetti ---
   function launchConfetti() {
     const colors = ['#ff6fb1', '#f7c948', '#c9a7ff', '#8be3a4', '#7fd7ff', '#ffb3d9', '#ffd98a'];
-    const pieceCount = 70;
-    for (let i = 0; i < pieceCount; i++) {
+    for (let i = 0; i < 80; i++) {
       const piece = document.createElement('span');
       piece.className = 'confetti-piece';
-      const sizeW = 6 + Math.random() * 8;
-      const sizeH = 10 + Math.random() * 12;
-      piece.style.width = sizeW + 'px';
-      piece.style.height = sizeH + 'px';
+      piece.style.width = (6 + Math.random() * 8) + 'px';
+      piece.style.height = (10 + Math.random() * 12) + 'px';
       piece.style.left = Math.random() * 100 + '%';
       piece.style.background = colors[Math.floor(Math.random() * colors.length)];
       piece.style.animationDuration = (2.2 + Math.random() * 1.8) + 's';
@@ -269,24 +238,17 @@
     }
   }
 
-  // --- Audio-free tick feel via button pulse (no external assets) ---
-
   // --- Init ---
   function init() {
-    drawWheel(currentRotation);
     spinBtn.addEventListener('click', spin);
     clearHistoryBtn.addEventListener('click', clearHistory);
 
-    // Keyboard support
     spinBtn.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         spin();
       }
     });
-
-    // Redraw on resize for crispness (canvas is fixed-res but displayed responsively; redraw keeps it clean)
-    window.addEventListener('resize', () => drawWheel(currentRotation));
   }
 
   if (document.readyState === 'loading') {
